@@ -225,6 +225,7 @@ A collection of LeetCode questions to ace the coding interview! - Created using 
 | [0041-first-missing-positive](https://github.com/trynafind-sumanyu/LeetCode/tree/master/0041-first-missing-positive) |
 | [0127-word-ladder](https://github.com/trynafind-sumanyu/LeetCode/tree/master/0127-word-ladder) |
 | [0187-repeated-dna-sequences](https://github.com/trynafind-sumanyu/LeetCode/tree/master/0187-repeated-dna-sequences) |
+| [0205-isomorphic-strings](https://github.com/trynafind-sumanyu/LeetCode/tree/master/0205-isomorphic-strings) |
 | [0389-find-the-difference](https://github.com/trynafind-sumanyu/LeetCode/tree/master/0389-find-the-difference) |
 | [0409-longest-palindrome](https://github.com/trynafind-sumanyu/LeetCode/tree/master/0409-longest-palindrome) |
 | [0442-find-all-duplicates-in-an-array](https://github.com/trynafind-sumanyu/LeetCode/tree/master/0442-find-all-duplicates-in-an-array) |
@@ -436,6 +437,7 @@ A collection of LeetCode questions to ace the coding interview! - Created using 
 | [0125-valid-palindrome](https://github.com/trynafind-sumanyu/LeetCode/tree/master/0125-valid-palindrome) |
 | [0127-word-ladder](https://github.com/trynafind-sumanyu/LeetCode/tree/master/0127-word-ladder) |
 | [0187-repeated-dna-sequences](https://github.com/trynafind-sumanyu/LeetCode/tree/master/0187-repeated-dna-sequences) |
+| [0205-isomorphic-strings](https://github.com/trynafind-sumanyu/LeetCode/tree/master/0205-isomorphic-strings) |
 | [0389-find-the-difference](https://github.com/trynafind-sumanyu/LeetCode/tree/master/0389-find-the-difference) |
 | [0392-is-subsequence](https://github.com/trynafind-sumanyu/LeetCode/tree/master/0392-is-subsequence) |
 | [0409-longest-palindrome](https://github.com/trynafind-sumanyu/LeetCode/tree/master/0409-longest-palindrome) |
