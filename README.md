@@ -226,6 +226,7 @@ A collection of LeetCode questions to ace the coding interview! - Created using 
 | [0127-word-ladder](https://github.com/trynafind-sumanyu/LeetCode/tree/master/0127-word-ladder) |
 | [0187-repeated-dna-sequences](https://github.com/trynafind-sumanyu/LeetCode/tree/master/0187-repeated-dna-sequences) |
 | [0205-isomorphic-strings](https://github.com/trynafind-sumanyu/LeetCode/tree/master/0205-isomorphic-strings) |
+| [0242-valid-anagram](https://github.com/trynafind-sumanyu/LeetCode/tree/master/0242-valid-anagram) |
 | [0389-find-the-difference](https://github.com/trynafind-sumanyu/LeetCode/tree/master/0389-find-the-difference) |
 | [0409-longest-palindrome](https://github.com/trynafind-sumanyu/LeetCode/tree/master/0409-longest-palindrome) |
 | [0442-find-all-duplicates-in-an-array](https://github.com/trynafind-sumanyu/LeetCode/tree/master/0442-find-all-duplicates-in-an-array) |
@@ -438,6 +439,7 @@ A collection of LeetCode questions to ace the coding interview! - Created using 
 | [0127-word-ladder](https://github.com/trynafind-sumanyu/LeetCode/tree/master/0127-word-ladder) |
 | [0187-repeated-dna-sequences](https://github.com/trynafind-sumanyu/LeetCode/tree/master/0187-repeated-dna-sequences) |
 | [0205-isomorphic-strings](https://github.com/trynafind-sumanyu/LeetCode/tree/master/0205-isomorphic-strings) |
+| [0242-valid-anagram](https://github.com/trynafind-sumanyu/LeetCode/tree/master/0242-valid-anagram) |
 | [0389-find-the-difference](https://github.com/trynafind-sumanyu/LeetCode/tree/master/0389-find-the-difference) |
 | [0392-is-subsequence](https://github.com/trynafind-sumanyu/LeetCode/tree/master/0392-is-subsequence) |
 | [0409-longest-palindrome](https://github.com/trynafind-sumanyu/LeetCode/tree/master/0409-longest-palindrome) |
@@ -541,6 +543,7 @@ A collection of LeetCode questions to ace the coding interview! - Created using 
 | ------- |
 | [0047-permutations-ii](https://github.com/trynafind-sumanyu/LeetCode/tree/master/0047-permutations-ii) |
 | [0164-maximum-gap](https://github.com/trynafind-sumanyu/LeetCode/tree/master/0164-maximum-gap) |
+| [0242-valid-anagram](https://github.com/trynafind-sumanyu/LeetCode/tree/master/0242-valid-anagram) |
 | [0389-find-the-difference](https://github.com/trynafind-sumanyu/LeetCode/tree/master/0389-find-the-difference) |
 | [0442-find-all-duplicates-in-an-array](https://github.com/trynafind-sumanyu/LeetCode/tree/master/0442-find-all-duplicates-in-an-array) |
 | [0561-array-partition](https://github.com/trynafind-sumanyu/LeetCode/tree/master/0561-array-partition) |
