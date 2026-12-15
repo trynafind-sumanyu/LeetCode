@@ -1,29 +1,40 @@
 class Solution {
     public List<List<Integer>> threeSum(int[] nums) {
-        Set<List<Integer>> st = new HashSet<>();
-
+        Arrays.sort(nums);
         int n = nums.length;
-        for(int i = 0;i<n;i++){
-            Map<Integer,Integer> map = new HashMap<>();
-            for(int j = i+1;j<n;j++){
+        List<List<Integer>> ans = new ArrayList<>();
 
-                int third = -(nums[i] + nums[j]);
+        for (int i = 0; i < n; i++) {
+            int j = i + 1;
+            int k = n - 1;
+            while (j < k) {
+                int sum = nums[i] + nums[j] + nums[k];
 
-                if(!map.isEmpty() && map.containsKey(third)){
-                    List<Integer> list = new ArrayList<>();
-                    list.add(nums[i]);
-                    list.add(nums[j]);
-                    list.add(third);
-                    Collections.sort(list);
-                    st.add(list);
+                if (sum == 0) {
+                    ans.add(Arrays.asList(nums[i], nums[j], nums[k]));
+                    while (k > j && nums[k - 1] == nums[k]) {
+                        k--;
+                    }
+                    while (j < k && nums[j + 1] == nums[j]) {
+                        j++;
+                    }
+                    // Move past the current elements to avoid an infinite loop
+                    j++;
+                    k--;
                 }
-                else{
-                    map.put(nums[j],j);
+
+                else if (sum > 0) {
+                    k--;
+                } else if (sum < 0) {
+                    j++;
                 }
             }
-        }
 
-        List<List<Integer>> ans = new ArrayList<>(st);
+            while (i < n - 1 && nums[i] == nums[i + 1]) {
+                i++;
+            }
+        }
         return ans;
+
     }
 }
