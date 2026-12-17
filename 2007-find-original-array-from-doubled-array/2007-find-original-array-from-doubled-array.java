@@ -1,35 +1,43 @@
 class Solution {
     public int[] findOriginalArray(int[] changed) {
         int n = changed.length;
-
-        if(n%2 != 0){
+        if (n % 2 != 0) {
             return new int[]{};
         }
 
-        Arrays.sort(changed);
-
-        Map<Integer,Integer> map = new HashMap<>();
-        List<Integer> list = new ArrayList<>();
-        
-        for(int i : changed){
-            map.put(i,map.getOrDefault(i,0)+1);
+        // Find the maximum value to size the frequency array tightly
+        int maxVal = 0;
+        for (int num : changed) {
+            maxVal = Math.max(maxVal, num);
         }
 
-        for(int i : changed){
-            int twice = i*2;
-            if(map.get(i)== 0){
-                continue;
-            }
-
-            if(!map.containsKey(twice) || map.get(twice) == 0){
-                return new int[]{};
-            }
-
-            list.add(i);
-            map.put(twice,map.get(twice)-1);
-            map.put(i,map.get(i)-1);
-
+        // Frequency array replaces both Arrays.sort() and HashMap
+        int[] freq = new int[maxVal + 1];
+        for (int num : changed) {
+            freq[num]++;
         }
-        return list.stream().mapToInt(i->i).toArray();
+
+        int[] result = new int[n / 2];
+        int idx = 0;
+
+        // Iterating from 0 to maxVal processes elements in sorted order
+        for (int i = 0; i <= maxVal; i++) {
+            while (freq[i] > 0) {
+                int twice = i * 2;
+                
+                // Consume one instance of 'i' first (handles i == 0 cleanly)
+                freq[i]--;
+
+                // Check bounds and availability of 'twice'
+                if (twice > maxVal || freq[twice] == 0) {
+                    return new int[]{};
+                }
+
+                freq[twice]--;
+                result[idx++] = i;
+            }
+        }
+
+        return result;
     }
 }
