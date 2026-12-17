@@ -1,40 +1,35 @@
 class Solution {
     public int[] findOriginalArray(int[] changed) {
-        if(changed.length <= 1){
+        int n = changed.length;
+
+        if(n%2 != 0){
             return new int[]{};
         }
-        List<Integer> list = new ArrayList<>();
+
         Arrays.sort(changed);
 
-        HashMap<Integer,Integer> map = new HashMap<>();
+        Map<Integer,Integer> map = new HashMap<>();
+        List<Integer> list = new ArrayList<>();
+        
+        for(int i : changed){
+            map.put(i,map.getOrDefault(i,0)+1);
+        }
 
         for(int i : changed){
-            if(i%2 == 1){
-                map.put(i,map.getOrDefault(i,0)+1);
+            int twice = i*2;
+            if(map.get(i)== 0){
+                continue;
             }
-            else if(map.getOrDefault(i/2,0) == 0){
-                map.put(i,map.getOrDefault(i,0)+1);
 
+            if(!map.containsKey(twice) || map.get(twice) == 0){
+                return new int[]{};
             }
-            else{
-                if(map.get(i/2) > 1){
-                    list.add(i/2);
-                    map.put(i/2,map.get(i/2)-1);
-                }
-                else{
-                    list.add(i/2);
-                    map.remove(i/2);
-                }
-            }
+
+            list.add(i);
+            map.put(twice,map.get(twice)-1);
+            map.put(i,map.get(i)-1);
+
         }
-
-        int[] ans = new int[list.size()];
-        int index = 0;
-        for(int i : list){
-            ans[index++] = i;
-        }
-
-        return map.isEmpty() ? ans : new int[]{};
-
+        return list.stream().mapToInt(i->i).toArray();
     }
 }
