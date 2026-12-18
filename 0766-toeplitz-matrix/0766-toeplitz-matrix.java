@@ -1,12 +1,40 @@
 class Solution {
     public boolean isToeplitzMatrix(int[][] matrix) {
-        for (int r = 1; r < matrix.length; r++) {
-            for (int c = 1; c < matrix[0].length; c++) {
-                if (matrix[r][c] != matrix[r - 1][c - 1]) {
+        
+        int row = matrix.length;
+        int col = matrix[0].length;
+
+        for(int i =0;i<row;i++){
+            int r = i;
+            int c = 0;
+            int elem = matrix[r][c];
+            while(r < row && c < col){
+                if(matrix[r][c] != elem){
                     return false;
                 }
+
+                r++;
+                c++;
             }
         }
+
+        
+        for(int i =0;i<col;i++){
+            int c = i;
+            int r = 0;
+            int elem = matrix[r][c];
+            while(r < row && c < col){
+                if(matrix[r][c] != elem){
+                    return false;
+                }
+
+                r++;
+                c++;
+            }
+        }
+
+
         return true;
     }
+
 }
