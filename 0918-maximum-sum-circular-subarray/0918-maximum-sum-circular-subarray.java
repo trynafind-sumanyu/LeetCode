@@ -1,30 +1,28 @@
 class Solution {
     public int maxSubarraySumCircular(int[] nums) {
+
         int n = nums.length;
 
-        int total = 0;
+        int sum = Arrays.stream(nums).sum();
 
-        int min = Integer.MAX_VALUE;
-        int max = Integer.MIN_VALUE;
-        int currMax = 0;
-        int currMin = 0;
-        for(int i : nums){
-            total += i;
+        int max = KA(nums,true);
+        int min = KA(nums,false);
 
-            currMin += i;
-            currMax += i;
+        int circMax = sum - min;
 
-            min = Math.min(min,currMin);
-            max = Math.max(max,currMax);
+        return max > 0 ? Math.max(max, circMax) : max;
+    }
 
-            if(currMax < 0){
-                currMax = 0;
-            }
-            if(currMin > 0){
-                currMin = 0;
-            }
+    public int KA(int[] nums,boolean max) {
+        int n = nums.length;
+
+        int sum = nums[0];
+        int m = sum;
+
+        for (int i = 1; i < n; i++) {
+            sum = max ? Math.max(sum + nums[i], nums[i]) : Math.min(sum + nums[i], nums[i]);
+            m = max ? Math.max(m, sum) : Math.min(sum, m);
         }
-
-        return max > 0 ? Math.max(total - min,max) : max;
+        return m;
     }
 }
