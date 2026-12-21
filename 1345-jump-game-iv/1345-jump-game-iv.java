@@ -1,49 +1,62 @@
 class Solution {
-    public int minJumps(int[] arr) {
-        int n = arr.length;
-        Map<Integer, List<Integer>> index = new HashMap<>();
+    public int minJumps(int[] nums) {
 
-        for(int i = 0;i< n; i++){
-            index.computeIfAbsent(arr[i], k -> new ArrayList<>()).add(i);
+        Map<Integer,List<Integer>> map = new HashMap<>();
+
+        for(int i = 0;i<nums.length;i++){
+            if(map.containsKey(nums[i])){
+                map.get(nums[i]).add(i);
+            }
+            else{
+                map.put(nums[i],new ArrayList<>(List.of(i)));
+            }
         }
 
-        boolean[] visited = new boolean[n];
+        Queue<Integer> q = new ArrayDeque<>();
+        boolean[] visited = new boolean[nums.length];
 
-        Deque<Integer> q = new ArrayDeque<>();
+        int steps = 0;
+
         q.add(0);
         visited[0] = true;
-        int level = 0;
+
         while(!q.isEmpty()){
             int size = q.size();
-            for(int i = 0;i < size;i++){
-                int cur = q.pop();
-                visited[cur] = true;
-                if(cur == n-1){
-                    return level;
+
+            while(size-- > 0){
+                int front = q.poll();
+
+                if(front == nums.length-1){
+                    return steps;
                 }
 
-                if(!visited[cur+1]){
-                    q.add(cur+1);
-                    visited[cur+1] = true;
+                int left = front - 1;
+                int right = front + 1;
+
+                if(left >= 0 && !visited[left]){
+                    q.add(left);
+                    visited[left] = true;
                 }
-                if(index.containsKey(arr[cur])) {
-                    for (int j : index.get(arr[cur])) {
-                        if (!visited[j]) {
-                            visited[j] = true;
-                            q.add(j);
+                if(right < nums.length && !visited[right]){
+                    q.add(right);
+                    visited[right] = true;
+                }
+
+                if(map.containsKey(nums[front])) {
+                    for (int i : map.get(nums[front])) {
+                        if (!visited[i]) {
+                            q.add(i);
+                            visited[i] = true;
                         }
                     }
-                    index.remove(arr[cur]);
+                    map.remove(nums[front]);
                 }
-                if(cur != 0) {
-                    if (!visited[cur - 1]) {
-                        q.add(cur - 1);
-                        visited[cur - 1] = true;
-                    }
-                }
+
+
             }
-            level++;
+            steps++;
         }
-        return -1;
+
+        return steps;
     }
 }
