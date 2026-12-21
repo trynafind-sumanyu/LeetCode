@@ -1,35 +1,54 @@
 class SummaryRanges {
-    TreeSet<Integer> st;
+    // Key = start of interval, Value = end of interval
+    TreeMap<Integer, Integer> map;
+
     public SummaryRanges() {
-        st = new TreeSet<>();
+        map = new TreeMap<>();
     }
-    
+
     public void addNum(int value) {
-        st.add(value);
-    }
-    
-    public int[][] getIntervals() {
-        List<Integer> lst = new ArrayList<>(st);
-        List<int[]> res = new ArrayList<>();
-
+        // 1. Find the interval starting at or before 'value'
+        Integer prevStart = map.floorKey(value);
         
-
-        for(int i = 0;i<lst.size();i++){
-            int left = lst.get(i);
-
-            while(i < lst.size() -1 && lst.get(i+1) == lst.get(i)+1){
-                i++;
-            }
-            res.add(new int[]{left, lst.get(i)});
+        // Check if 'value' is already covered inside that interval (e.g., [1, 3] and value = 2)
+        if (prevStart != null && map.get(prevStart) >= value) {
+            return;
         }
 
-        return res.toArray(new int[res.size()][]);
+        // 2. Find the first interval starting strictly after 'value' (upper_bound)
+        Integer nextStart = map.higherKey(value);
+
+        // Check if we can attach to the left interval (prevEnd == value - 1)
+        boolean mergeWithPrev = (prevStart != null && map.get(prevStart) == value - 1);
+        
+        // Check if we can attach to the right interval (nextStart == value + 1)
+        boolean mergeWithNext = (nextStart != null && nextStart == value + 1);
+
+        if (mergeWithPrev && mergeWithNext) {
+            // Bridge both intervals: [prevStart, prevEnd] + value + [nextStart, nextEnd]
+            map.put(prevStart, map.get(nextStart));
+            map.remove(nextStart);
+        } else if (mergeWithPrev) {
+            // Extend the previous interval's end to 'value'
+            map.put(prevStart, value);
+        } else if (mergeWithNext) {
+            // Shift the next interval's start back to 'value'
+            map.put(value, map.get(nextStart));
+            map.remove(nextStart);
+        } else {
+            // Disjoint number: create a brand new single-element range
+            map.put(value, value);
+        }
+    }
+
+    public int[][] getIntervals() {
+        int[][] res = new int[map.size()][2];
+        int i = 0;
+        for (Map.Entry<Integer, Integer> entry : map.entrySet()) {
+            res[i][0] = entry.getKey();
+            res[i][1] = entry.getValue();
+            i++;
+        }
+        return res;
     }
 }
-
-/**
- * Your SummaryRanges object will be instantiated and called as such:
- * SummaryRanges obj = new SummaryRanges();
- * obj.addNum(value);
- * int[][] param_2 = obj.getIntervals();
- */
