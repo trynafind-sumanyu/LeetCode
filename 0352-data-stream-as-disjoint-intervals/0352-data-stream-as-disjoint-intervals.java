@@ -1,7 +1,7 @@
 class SummaryRanges {
-    Set<Integer> st;
+    TreeSet<Integer> st;
     public SummaryRanges() {
-        st = new HashSet<>();
+        st = new TreeSet<>();
     }
     
     public void addNum(int value) {
@@ -12,7 +12,7 @@ class SummaryRanges {
         List<Integer> lst = new ArrayList<>(st);
         List<int[]> res = new ArrayList<>();
 
-        Collections.sort(lst);
+        
 
         for(int i = 0;i<lst.size();i++){
             int left = lst.get(i);
