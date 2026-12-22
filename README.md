@@ -81,6 +81,7 @@ A collection of LeetCode questions to ace the coding interview! - Created using 
 | [0909-snakes-and-ladders](https://github.com/trynafind-sumanyu/LeetCode/tree/master/0909-snakes-and-ladders) |
 | [0912-sort-an-array](https://github.com/trynafind-sumanyu/LeetCode/tree/master/0912-sort-an-array) |
 | [0918-maximum-sum-circular-subarray](https://github.com/trynafind-sumanyu/LeetCode/tree/master/0918-maximum-sum-circular-subarray) |
+| [0934-shortest-bridge](https://github.com/trynafind-sumanyu/LeetCode/tree/master/0934-shortest-bridge) |
 | [0974-subarray-sums-divisible-by-k](https://github.com/trynafind-sumanyu/LeetCode/tree/master/0974-subarray-sums-divisible-by-k) |
 | [0985-sum-of-even-numbers-after-queries](https://github.com/trynafind-sumanyu/LeetCode/tree/master/0985-sum-of-even-numbers-after-queries) |
 | [0997-find-the-town-judge](https://github.com/trynafind-sumanyu/LeetCode/tree/master/0997-find-the-town-judge) |
@@ -212,6 +213,7 @@ A collection of LeetCode questions to ace the coding interview! - Created using 
 | [0794-valid-tic-tac-toe-state](https://github.com/trynafind-sumanyu/LeetCode/tree/master/0794-valid-tic-tac-toe-state) |
 | [0835-image-overlap](https://github.com/trynafind-sumanyu/LeetCode/tree/master/0835-image-overlap) |
 | [0909-snakes-and-ladders](https://github.com/trynafind-sumanyu/LeetCode/tree/master/0909-snakes-and-ladders) |
+| [0934-shortest-bridge](https://github.com/trynafind-sumanyu/LeetCode/tree/master/0934-shortest-bridge) |
 | [1020-number-of-enclaves](https://github.com/trynafind-sumanyu/LeetCode/tree/master/1020-number-of-enclaves) |
 | [1254-number-of-closed-islands](https://github.com/trynafind-sumanyu/LeetCode/tree/master/1254-number-of-closed-islands) |
 | [1260-shift-2d-grid](https://github.com/trynafind-sumanyu/LeetCode/tree/master/1260-shift-2d-grid) |
@@ -941,6 +943,7 @@ A collection of LeetCode questions to ace the coding interview! - Created using 
 | [0653-two-sum-iv-input-is-a-bst](https://github.com/trynafind-sumanyu/LeetCode/tree/master/0653-two-sum-iv-input-is-a-bst) |
 | [0733-flood-fill](https://github.com/trynafind-sumanyu/LeetCode/tree/master/0733-flood-fill) |
 | [0872-leaf-similar-trees](https://github.com/trynafind-sumanyu/LeetCode/tree/master/0872-leaf-similar-trees) |
+| [0934-shortest-bridge](https://github.com/trynafind-sumanyu/LeetCode/tree/master/0934-shortest-bridge) |
 | [1020-number-of-enclaves](https://github.com/trynafind-sumanyu/LeetCode/tree/master/1020-number-of-enclaves) |
 | [1254-number-of-closed-islands](https://github.com/trynafind-sumanyu/LeetCode/tree/master/1254-number-of-closed-islands) |
 | [1306-jump-game-iii](https://github.com/trynafind-sumanyu/LeetCode/tree/master/1306-jump-game-iii) |
@@ -1018,6 +1021,7 @@ A collection of LeetCode questions to ace the coding interview! - Created using 
 | [0733-flood-fill](https://github.com/trynafind-sumanyu/LeetCode/tree/master/0733-flood-fill) |
 | [0752-open-the-lock](https://github.com/trynafind-sumanyu/LeetCode/tree/master/0752-open-the-lock) |
 | [0909-snakes-and-ladders](https://github.com/trynafind-sumanyu/LeetCode/tree/master/0909-snakes-and-ladders) |
+| [0934-shortest-bridge](https://github.com/trynafind-sumanyu/LeetCode/tree/master/0934-shortest-bridge) |
 | [1020-number-of-enclaves](https://github.com/trynafind-sumanyu/LeetCode/tree/master/1020-number-of-enclaves) |
 | [1096-brace-expansion-ii](https://github.com/trynafind-sumanyu/LeetCode/tree/master/1096-brace-expansion-ii) |
 | [1254-number-of-closed-islands](https://github.com/trynafind-sumanyu/LeetCode/tree/master/1254-number-of-closed-islands) |
