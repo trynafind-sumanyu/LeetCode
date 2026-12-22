@@ -6,6 +6,8 @@ class Solution {
         m = grid.length;
         n = grid[0].length;
 
+        //Apply dfs on only boundary cells cause if the cells connects to it we can all walk off to boundary 
+        //hence closed inside cells will ever be traversed thus only boundary cells are targeted for dfs
         for (int r = 0; r < m; r++) {
             // first col
             if (grid[r][0] == 1) {
