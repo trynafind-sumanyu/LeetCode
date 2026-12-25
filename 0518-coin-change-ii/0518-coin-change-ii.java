@@ -26,15 +26,13 @@ class Solution {
             return dp[idx][amount];
         }
 
-        int count  = 0;
-
-        for(int i = idx;i<coins.length;i++){
-            if(coins[i] > amount){
-                continue;
-            }
-            count += helper(i,amount - coins[i],coins);
+        if(coins[idx] > amount){
+            return dp[idx][amount] = helper(idx+1,amount,coins);
         }
 
-        return dp[idx][amount] = count;
+        int take = helper(idx,amount-coins[idx],coins);
+        int skip = helper(idx+1,amount,coins);
+
+        return dp[idx][amount] = skip+take;
     }
 }
