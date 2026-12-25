@@ -1,32 +1,47 @@
 class Solution {
 
-    public record Pair<K,V>(K key, V value){}
+    //Best optimal approach use cumulative sum and character matrix
 
-    //Optimised space-time optimization for strings operations
 
     public int maximumLength(String s) {
+
         int n = s.length();
 
-        Map<Pair<Character,Integer>,Integer> map = new HashMap<>();
-
+        int[][] t = new int[26][n+1];
+        int l = 1;
         for(int i = 0;i<n;i++){
+            if(i > 0){
+                if(s.charAt(i) == s.charAt(i-1)){
+                    l++;
+                    t[s.charAt(i)-'a'][l]++;
 
-            for(int j = i;j<n&&s.charAt(i) == s.charAt(j);j++){
-                Pair<Character,Integer> p = new Pair<>(s.charAt(j),j-i+1);
-                map.put(p,map.getOrDefault(p,0)+1);
+                }
+                else{
+                    l = 1;
+                    t[s.charAt(i)-'a'][l]++;
+                }
+            }
+            else{
+                l = 1;
+                t[s.charAt(i)-'a'][l]++;
             }
         }
 
-        int len = -1;
-        for(Map.Entry<Pair<Character,Integer>,Integer> entry:map.entrySet()){
-            int occurrences =  entry.getValue();
-
-            int subLen =  entry.getKey().value;
-
-            if(occurrences >= 3){
-                len = Math.max(len,subLen);
+        for(int[] ch : t){
+            for(int i = n-1;i>0;i--){
+                ch[i] += ch[i+1];
             }
         }
-        return len;
+
+        int max = -1;
+        for(int[] ch : t){
+            for(int i = 1;i<=n;i++){
+                if(ch[i] >= 3){
+                    max = Math.max(i,max);
+                }
+            }
+        }
+
+        return max;
     }
 }
