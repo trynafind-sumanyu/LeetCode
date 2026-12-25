@@ -1,25 +1,30 @@
 class Solution {
 
-    //Brute Force
+    public record Pair<K,V>(K key, V value){}
+
+    //Optimised space-time optimization for strings operations
 
     public int maximumLength(String s) {
         int n = s.length();
-        Map<String,Integer> map = new HashMap<>();
+
+        Map<Pair<Character,Integer>,Integer> map = new HashMap<>();
+
         for(int i = 0;i<n;i++){
-            StringBuilder sb = new StringBuilder();
+
             for(int j = i;j<n&&s.charAt(i) == s.charAt(j);j++){
-                sb.append(s.charAt(j));
-                map.put(sb.toString(),map.getOrDefault(sb.toString(),0)+1);
+                Pair<Character,Integer> p = new Pair<>(s.charAt(j),j-i+1);
+                map.put(p,map.getOrDefault(p,0)+1);
             }
         }
+
         int len = -1;
-        for(Map.Entry<String,Integer> entry:map.entrySet()){
+        for(Map.Entry<Pair<Character,Integer>,Integer> entry:map.entrySet()){
             int occurrences =  entry.getValue();
 
-            String sub =  entry.getKey();
-            
+            int subLen =  entry.getKey().value;
+
             if(occurrences >= 3){
-                len = Math.max(len,sub.length());
+                len = Math.max(len,subLen);
             }
         }
         return len;
