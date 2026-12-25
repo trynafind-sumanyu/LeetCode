@@ -1,4 +1,7 @@
 class Solution {
+
+    //Brute Force
+
     public int maximumLength(String s) {
         int n = s.length();
         Map<String,Integer> map = new HashMap<>();
