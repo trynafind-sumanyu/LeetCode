@@ -2,28 +2,21 @@ class Solution {
     public int reductionOperations(int[] nums) {
         int n = nums.length;
         Arrays.sort(nums);
-
-        int j = n-1;
+        int j = n - 1;
         int count = 0;
+
         while (j > 0) {
-            // Move j to the first occurrence of the current largest value
-            while (j > 0 && nums[j - 1] == nums[j]) {
+            int largest = nums[j];
+            // Skip all occurrences of largest
+            while (j >= 0 && nums[j] == largest) {
                 j--;
             }
-            
-            // If all remaining elements down to index 0 are equal, we are done
-            if (j == 0) {
-                break;
+            if (j == -1) {
+                return count;
             }
-            
-            // Every element from j to n-1 needs 1 step down to the next distinct value
-            count += n - j;
-            
-            // Move to the next smaller element
-            j--;
+            // Now j is actually at secondLargest, so n - 1 - j is exact!
+            count += n - 1 - j;
         }
         return count;
-
-
     }
 }
