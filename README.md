@@ -85,6 +85,7 @@ A collection of LeetCode questions to ace the coding interview! - Created using 
 | [0864-shortest-path-to-get-all-keys](https://github.com/trynafind-sumanyu/LeetCode/tree/master/0864-shortest-path-to-get-all-keys) |
 | [0874-walking-robot-simulation](https://github.com/trynafind-sumanyu/LeetCode/tree/master/0874-walking-robot-simulation) |
 | [0877-stone-game](https://github.com/trynafind-sumanyu/LeetCode/tree/master/0877-stone-game) |
+| [0896-monotonic-array](https://github.com/trynafind-sumanyu/LeetCode/tree/master/0896-monotonic-array) |
 | [0902-numbers-at-most-n-given-digit-set](https://github.com/trynafind-sumanyu/LeetCode/tree/master/0902-numbers-at-most-n-given-digit-set) |
 | [0904-fruit-into-baskets](https://github.com/trynafind-sumanyu/LeetCode/tree/master/0904-fruit-into-baskets) |
 | [0905-sort-array-by-parity](https://github.com/trynafind-sumanyu/LeetCode/tree/master/0905-sort-array-by-parity) |
